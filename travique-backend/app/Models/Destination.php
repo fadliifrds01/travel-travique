@@ -2,10 +2,14 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Destination extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'name',
         'slug',
@@ -13,6 +17,17 @@ class Destination extends Model
         'location',
         'image',
     ];
+
+    public function tourPackages(): HasMany
+    {
+        return $this->hasMany(TourPackage::class);
+    }
+    /**
+     * HasMany adalah relasi yang menunjukkan bahwa model ini (Destination) memiliki
+     * banyak model lain (TourPackage) terkait dengannya melalui foreign key.
+     * Dalam hal ini, setiap Destination dapat memiliki banyak TourPackage.
+     */
 }
+
 
 // next controller destinasi

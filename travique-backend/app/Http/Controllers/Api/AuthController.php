@@ -9,10 +9,11 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rules\Password;
+use Illuminate\Http\JsonResponse;
 
 class AuthController extends Controller
 {
-    public function register(Request $request)
+    public function register(Request $request): JsonResponse
     {
         // Function Register
         $validatorRegister = Validator::make($request->all(), [
@@ -55,7 +56,7 @@ class AuthController extends Controller
 
 
 
-    public function login(Request $request)
+    public function login(Request $request): JsonResponse
     {
         // Function Login, Validasi Login, Cek Username / Email, Create Token.
         $validatorLogin = Validator::make($request->all(), [
@@ -99,7 +100,7 @@ class AuthController extends Controller
 
 
     // Function Logout, hapus token
-    public function logout(Request $request)
+    public function logout(Request $request): JsonResponse
     {
         $request->user()->currentAccessToken()->delete(); // Untuk menghapus token
 

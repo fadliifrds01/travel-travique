@@ -6,10 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Models\Destination;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Http\JsonResponse;
 
 class DestinationController extends Controller
 {
-    public function index()
+    public function index(): JsonResponse
     {
         // Mengambil seluruh daftar destinasi diurutkan dari yang terbaru
         $destinations = Destination::query()->latest()->get();
@@ -21,7 +22,7 @@ class DestinationController extends Controller
         ]);
     }
 
-    public function store(Request $request)
+    public function store(Request $request): JsonResponse
     {
         // Validasi input data destinasi baru
         $validatorDestination = $request->validate([
@@ -43,7 +44,7 @@ class DestinationController extends Controller
         ], 201);
     }
 
-    public function show(string $slug)
+    public function show(string $slug): JsonResponse
     {
         // Cari detail destinasi berdasarkan slug; lempar 404 jika tidak ditemukan
         $destination = Destination::where('slug', $slug)->firstOrFail();
@@ -55,7 +56,7 @@ class DestinationController extends Controller
         ]);
     }
 
-    public function update(Request $request, string $id)
+    public function update(Request $request, string $id): JsonResponse
     {
         // Cari destinasi berdasarkan ID; lempar 404 jika tidak ditemukan
         $destination = Destination::findOrFail($id);
@@ -87,7 +88,7 @@ class DestinationController extends Controller
         ]);
     }
 
-    public function destroy(string $id)
+    public function destroy(string $id): JsonResponse
     {
         $destination = Destination::findOrFail($id);
         $destination->delete();
