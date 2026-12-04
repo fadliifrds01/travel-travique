@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\DestinationController;
 use App\Http\Controllers\Api\ProfileController;
+use App\Http\Controllers\Api\ReviewController;
 use App\Http\Controllers\Api\TourPackageController;
 use Illuminate\Support\Facades\Route;
 
@@ -10,6 +11,7 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('auth')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
     Route::post('/login', [AuthController::class, 'login']);
+
     Route::middleware(['auth:sanctum'])->group(function () {
         Route::post('/logout', [AuthController::class, 'logout']);
     });
@@ -23,8 +25,18 @@ Route::get('/destinations/{slug}', [DestinationController::class, 'show']);
 Route::get('/tour-packages', [TourPackageController::class, 'index']);
 Route::get('/tour-packages/{slug}', [TourPackageController::class, 'show']);
 
+// Public reviews (bisa diakses tanpa login)
+Route::get('/reviews', [ReviewController::class, 'index']);
+Route::get('/reviews/{id}', [ReviewController::class, 'show']);
+
+// Authenticated user routes (wajib login Sanctum)
 Route::middleware(['auth:sanctum'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'show']);
+
+    // Reviews (user terautentikasi bisa tambah, ubah, dan hapus ulasannya sendiri)
+    Route::post('/reviews', [ReviewController::class, 'store']);
+    Route::match(['put', 'patch'], '/reviews/{id}', [ReviewController::class, 'update']);
+    Route::delete('/reviews/{id}', [ReviewController::class, 'destroy']);
 });
 
 // Admin-only routes (wajib login Sanctum + role admin)
