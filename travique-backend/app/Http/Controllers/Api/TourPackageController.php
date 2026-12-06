@@ -35,7 +35,10 @@ class TourPackageController extends Controller
     public function index(Request $request): JsonResponse
     {
         // Eager load relasi 'destination' agar tidak terjadi N+1 query saat mengambil nama/lokasi destinasi
-        $query = TourPackage::with('destination')->latest();
+        $query = TourPackage::with('destination')
+        ->withAvg('reviews', 'rating') // Menghasilkan kolom: reviews_avg_rating
+        ->withCount('reviews')         // Menghasilkan kolom: reviews_count
+        ->latest();
 
         // Terapkan filter berdasarkan destination_id jika parameter dikirim
         if ($request->filled('destination_id')) {
@@ -68,7 +71,7 @@ class TourPackageController extends Controller
     public function store(Request $request): JsonResponse
     {
         // Validasi payload masuk; destination_id wajib ada di tabel destinations
-        $validated = $request->validate([
+        $validatorTourPackage = $request->validate([
             'destination_id' => ['required', 'integer', 'exists:destinations,id'],
             'name'           => ['required', 'string', 'max:150'],
             'description'    => ['required', 'string'],
@@ -80,18 +83,18 @@ class TourPackageController extends Controller
         ]);
 
         // Generate slug unik dari nama paket dan tetapkan status aktif default jika tidak dikirim
-        $validated['slug'] = $this->generateUniqueSlug($validated['name']);
-        $validated['is_active'] = $request->has('is_active')
+        $validatorTourPackage['slug'] = $this->generateUniqueSlug($validatorTourPackage['name']);
+        $validatorTourPackage['is_active'] = $request->has('is_active')
             ? $request->boolean('is_active')
             : true;
 
         // Simpan file gambar ke storage/app/public/tour-packages jika ada file yang diupload
         if ($request->hasFile('image')) {
             $path = $request->file('image')->store('tour-packages', 'public');
-            $validated['image'] = Storage::url($path);
+            $validatorTourPackage['image'] = Storage::url($path);
         }
 
-        $package = TourPackage::create($validated);
+        $package = TourPackage::create($validatorTourPackage);
 
         // Sertakan relasi destination pada respons agar client langsung mendapat informasi lengkap
         $package->load('destination');
@@ -156,7 +159,7 @@ class TourPackageController extends Controller
         }
 
         // 'sometimes' memungkinkan pembaruan parsial (misalnya hanya ubah harga atau status aktif)
-        $validated = $request->validate([
+        $validatorTourPackage = $request->validate([
             'destination_id' => ['sometimes', 'required', 'integer', 'exists:destinations,id'],
             'name'           => ['sometimes', 'required', 'string', 'max:150'],
             'description'    => ['sometimes', 'required', 'string'],
@@ -168,25 +171,25 @@ class TourPackageController extends Controller
         ]);
 
         // Perbarui slug hanya jika 'name' ikut dikirim dan nilainya berbeda dari nama saat ini
-        if (array_key_exists('name', $validated) && $validated['name'] !== $package->name) {
-            $validated['slug'] = $this->generateUniqueSlug($validated['name'], $package->id);
+        if (array_key_exists('name', $validatorTourPackage) && $validatorTourPackage['name'] !== $package->name) {
+            $validatorTourPackage['slug'] = $this->generateUniqueSlug($validatorTourPackage['name'], $package->id);
         }
 
         // Normalisasi nilai boolean jika is_active dikirim lewat form-data atau JSON
         if ($request->has('is_active')) {
-            $validated['is_active'] = $request->boolean('is_active');
+            $validatorTourPackage['is_active'] = $request->boolean('is_active');
         }
 
         // Jika ada gambar baru: hapus file lama lalu simpan file baru; jika tidak ada: pertahankan gambar lama
         if ($request->hasFile('image')) {
             $this->deleteStoredImage($package->image);
             $path = $request->file('image')->store('tour-packages', 'public');
-            $validated['image'] = Storage::url($path);
+            $validatorTourPackage['image'] = Storage::url($path);
         } else {
-            unset($validated['image']);
+            unset($validatorTourPackage['image']);
         }
 
-        $package->update($validated);
+        $package->update($validatorTourPackage);
         $package->load('destination');
 
         return response()->json([

@@ -19,6 +19,8 @@ class DatabaseSeeder extends Seeder
         $this->call([
             UserSeeder::class,
             DestinationSeeder::class,
+            TourPackageSeeder::class,
+            ReviewSeeder::class,
         ]);
     }
 }

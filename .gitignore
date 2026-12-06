@@ -1,6 +1,8 @@
 # Frontend Travique
 
 # Backend Travique
+/postman
+/.postman
 travique-backend/vendor/
 travique-backend/.env/
 travique-backend/.env*/

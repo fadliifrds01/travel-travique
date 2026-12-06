@@ -60,16 +60,17 @@ class ReviewController extends Controller
      */
     public function store(Request $request): JsonResponse
     {
-        $validated = $request->validate([
+        $validatorReview = $request->validate([
             'tour_package_id' => ['required', 'integer', 'exists:tour_packages,id'],
             'rating'          => ['required', 'integer', 'min:1', 'max:5'],
             'comment'         => ['nullable', 'string', 'max:1000'],
         ]);
 
         // Otomatis pasangkan user_id dari user yang sedang login (token sanctum)
-        $validated['user_id'] = $request->user()->id;
+        $validatorReview['user_id'] = $request->user()->id;
 
-        $review = Review::create($validated);
+        $review = Review::create($validatorReview);
+
         $review->load(['user:id,name', 'tourPackage:id,name,slug']);
 
         return response()->json([
@@ -77,6 +78,17 @@ class ReviewController extends Controller
             'message' => 'Ulasan berhasil ditambahkan',
             'data'    => $review,
         ], 201);
+
+        $existingReview = Review::where('user_id', $validatorReview['user_id'])
+            ->where('tour_package_id', $validatorReview['tour_package_id'])
+            ->first();
+
+        if ($existingReview) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Anda sudah memberikan ulasan untuk paket wisata ini',
+            ], 400);
+        }
     }
 
     /**
@@ -131,7 +143,7 @@ class ReviewController extends Controller
         if ($review->user_id !== $request->user()->id) {
             return response()->json([
                 'success' => false,
-                'message' => 'Unauthorized. Anda tidak berhak mengubah ulasan ini',
+                'message' => 'Anda tidak berhak mengubah ulasan ini',
             ], 403);
         }
 
@@ -175,7 +187,7 @@ class ReviewController extends Controller
         if ($review->user_id !== $request->user()->id) {
             return response()->json([
                 'success' => false,
-                'message' => 'Unauthorized. Anda tidak berhak menghapus ulasan ini',
+                'message' => 'Anda tidak berhak menghapus ulasan ini',
             ], 403);
         }
 

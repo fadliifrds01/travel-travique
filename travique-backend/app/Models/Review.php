@@ -18,14 +18,15 @@ class Review extends Model
         'comment',
     ];
 
+    // Ulasan ini milik satu user tertentu
     public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'user_id');
     }
 
+    // Ulasan ini milik satu paket wisata tertentu
     public function tourPackage(): BelongsTo
     {
-        return $this->belongsTo(TourPackage::class);
+        return $this->belongsTo(TourPackage::class, 'tour_package_id');
     }
-
 }
