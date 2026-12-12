@@ -36,8 +36,8 @@ class TourPackageController extends Controller
     {
         // Eager load relasi 'destination' agar tidak terjadi N+1 query saat mengambil nama/lokasi destinasi
         $query = TourPackage::with('destination')
-        ->withAvg('reviews', 'rating') // Menghasilkan kolom: reviews_avg_rating
-        ->withCount('reviews')         // Menghasilkan kolom: reviews_count
+        ->withAvg('reviews', 'rating') // Menghasilkan kolom: reviews_avg_rating, untuk menampilkan rata-rata rating dari ulasan terkait
+        ->withCount('reviews')         // Menghasilkan kolom: reviews_count, untuk menampilkan jumlah ulasan terkait
         ->latest();
 
         // Terapkan filter berdasarkan destination_id jika parameter dikirim

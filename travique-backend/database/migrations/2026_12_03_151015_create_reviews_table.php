@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->foreignId('tour_package_id')->constrained('tour_packages')->onDelete('cascade');
+            $table->unique(['user_id', 'tour_package_id']); // Pastikan satu user hanya bisa memberi ulasan satu kali untuk setiap paket wisata
             $table->unsignedTinyInteger('rating'); // Rating dari 1 hingga 5
             $table->text('comment')->nullable();
             $table->timestamps();

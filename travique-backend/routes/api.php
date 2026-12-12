@@ -1,10 +1,12 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\DestinationController;
 use App\Http\Controllers\Api\ProfileController;
 use App\Http\Controllers\Api\ReviewController;
 use App\Http\Controllers\Api\TourPackageController;
+use App\Http\Controllers\Api\DashboardController;
 use Illuminate\Support\Facades\Route;
 
 // Authentication
@@ -41,6 +43,12 @@ Route::middleware(['auth:sanctum'])->group(function () {
 
 // Admin-only routes (wajib login Sanctum + role admin)
 Route::middleware(['auth:sanctum', 'role:admin'])->group(function () {
+    // Dashboard statistics
+    Route::get('/dashboard', [DashboardController::class, 'index']);
+
+    // User management
+    Route::get('/users', [UserController::class, 'index']);
+
     // Destinations
     Route::post('/destinations', [DestinationController::class, 'store']);
     Route::match(['put', 'patch'], '/destinations/{id}', [DestinationController::class, 'update']);

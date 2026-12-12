@@ -1,0 +1,229 @@
+
+travique-frontend/
+│
+├── public/                         # File statis yang diakses langsung
+│   └── images/                     # Gambar statis yang tidak perlu di-import
+│
+├── src/
+│   │
+│   ├── api/                        # Semua komunikasi dengan backend Laravel
+│   │   ├── axios.js                # Konfigurasi utama Axios (baseURL, header, token)
+│   │   ├── authApi.js              # Request API autentikasi pengguna
+│   │   ├── adminAuthApi.js         # Request API login dan logout admin
+│   │   ├── dashboardApi.js         # Mengambil data statistik dashboard admin
+│   │   ├── destinationApi.js       # CRUD data destinasi wisata
+│   │   ├── tourPackageApi.js       # CRUD data paket wisata
+│   │   └── reviewApi.js            # Mengelola request data ulasan
+│   │
+│   ├── assets/                     # Aset lokal yang digunakan aplikasi
+│   │   ├── images/                 # Gambar untuk tampilan website
+│   │   ├── icons/                  # Ikon khusus milik project
+│   │   └── fonts/                  # Font lokal jika diperlukan
+│   │
+│   ├── components/                 # Component tampilan yang dapat digunakan kembali
+│   │   │
+│   │   ├── common/                 # Component umum untuk admin dan pengguna
+│   │   │   ├── Button.jsx          # Tombol dengan desain konsisten
+│   │   │   ├── Modal.jsx           # Modal umum yang dapat digunakan ulang
+│   │   │   ├── Loading.jsx         # Tampilan ketika data sedang dimuat
+│   │   │   ├── EmptyState.jsx      # Tampilan ketika data belum tersedia
+│   │   │   └── ErrorMessage.jsx    # Tampilan pesan kesalahan
+│   │   │
+│   │   ├── admin/                  # Component khusus halaman admin
+│   │   │   ├── AdminHeader.jsx     # Bagian header dashboard admin
+│   │   │   ├── AdminSidebar.jsx    # Navigasi menu dashboard admin
+│   │   │   ├── StatCard.jsx        # Kartu statistik dashboard
+│   │   │   │
+│   │   │   ├── destinations/       # Component manajemen destinasi
+│   │   │   │   ├── DestinationSearch.jsx
+│   │   │   │   │                    # Pencarian destinasi
+│   │   │   │   ├── DestinationTable.jsx
+│   │   │   │   │                    # Tabel daftar destinasi
+│   │   │   │   ├── DestinationFormModal.jsx
+│   │   │   │   │                    # Form tambah dan edit destinasi
+│   │   │   │   └── DestinationDeleteModal.jsx
+│   │   │   │                        # Konfirmasi penghapusan destinasi
+│   │   │   │
+│   │   │   ├── tour-packages/      # Component manajemen paket wisata
+│   │   │   │   ├── TourPackageSearch.jsx
+│   │   │   │   │                    # Pencarian paket wisata
+│   │   │   │   ├── TourPackageTable.jsx
+│   │   │   │   │                    # Tabel daftar paket wisata
+│   │   │   │   ├── TourPackageFormModal.jsx
+│   │   │   │   │                    # Form tambah dan edit paket
+│   │   │   │   └── TourPackageDeleteModal.jsx
+│   │   │   │                        # Konfirmasi penghapusan paket
+│   │   │   │
+│   │   │   ├── reviews/            # Component manajemen ulasan
+│   │   │   │   ├── ReviewTable.jsx # Tabel daftar ulasan
+│   │   │   │   └── ReviewDetailModal.jsx
+│   │   │   │                        # Detail ulasan yang dipilih
+│   │   │   │
+│   │   │   └── (component admin lain jika diperlukan)
+│   │   │
+│   │   └── public/                 # Component khusus website pengguna
+│   │       ├── Navbar.jsx          # Navigasi utama website
+│   │       ├── Footer.jsx          # Bagian bawah website
+│   │       ├── DestinationCard.jsx
+│   │       │                        # Kartu informasi destinasi
+│   │       ├── TourPackageCard.jsx
+│   │       │                        # Kartu informasi paket wisata
+│   │       └── ReviewCard.jsx      # Kartu ulasan pengguna
+│   │
+│   ├── constants/                  # Nilai dan konfigurasi tetap
+│   │   ├── admin.js                # Konfigurasi khusus admin
+│   │   └── routes.js               # Daftar alamat route aplikasi
+│   │
+│   ├── hooks/                      # Custom React Hooks
+│   │   ├── useAuth.js              # Mengelola status autentikasi pengguna
+│   │   └── useDebounce.js          # Menunda perubahan nilai pencarian
+│   │
+│   ├── layouts/                    # Kerangka tampilan halaman
+│   │   ├── AdminLayout.jsx         # Kerangka halaman dashboard admin
+│   │   └── PublicLayout.jsx        # Kerangka halaman website pengguna
+│   │
+│   ├── pages/                      # Halaman utama aplikasi
+│   │   │
+│   │   ├── admin/                  # Halaman khusus administrator
+│   │   │   ├── AdminLogin.jsx      # Halaman login admin
+│   │   │   ├── AdminDashboard.jsx  # Halaman ringkasan statistik
+│   │   │   ├── AdminDestinations.jsx
+│   │   │   │                        # Halaman manajemen destinasi
+│   │   │   ├── AdminTourPackages.jsx
+│   │   │   │                        # Halaman manajemen paket wisata
+│   │   │   └── AdminReviews.jsx   # Halaman manajemen ulasan
+│   │   │
+│   │   └── public/                 # Halaman yang diakses pengguna
+│   │       ├── Home.jsx            # Halaman utama website
+│   │       ├── Destinations.jsx    # Daftar destinasi wisata
+│   │       ├── DestinationDetail.jsx
+│   │       │                        # Detail satu destinasi
+│   │       ├── TourPackages.jsx   # Daftar paket wisata
+│   │       ├── TourPackageDetail.jsx
+│   │       │                        # Detail satu paket wisata
+│   │       ├── Login.jsx           # Halaman login pengguna
+│   │       ├── Register.jsx        # Halaman pendaftaran pengguna
+│   │       └── Profile.jsx         # Halaman profil pengguna
+│   │
+│   ├── routes/                     # Pengaturan navigasi aplikasi
+│   │   ├── AppRoutes.jsx           # Mengatur seluruh route aplikasi
+│   │   ├── ProtectedRoute.jsx      # Melindungi halaman yang memerlukan login
+│   │   └── PublicRoute.jsx         # Mengatur akses halaman publik/auth
+│   │
+│   ├── utils/                      # Fungsi bantuan yang dapat digunakan ulang
+│   │   ├── formatCurrency.js       # Mengubah angka menjadi format Rupiah
+│   │   ├── formatDate.js           # Mengatur format tanggal
+│   │   └── imageUrl.js             # Mengolah path gambar menjadi URL
+│   │
+│   ├── styles/                     # CSS global tambahan
+│   │   └── index.css               # Styling global aplikasi
+│   │
+│   ├── App.jsx                     # Component utama aplikasi
+│   └── main.jsx                    # Entry point React
+│
+├── .env                            # Konfigurasi environment lokal
+├── .gitignore                      # File yang tidak dimasukkan ke Git
+├── eslint.config.js                # Aturan pemeriksaan kualitas kode
+├── index.html                      # HTML utama untuk React
+├── package.json                    # Dependensi dan script project
+├── package-lock.json               # Versi dependensi yang terkunci
+└── vite.config.js                  # Konfigurasi build dan development Vite
+
+
+
+
+2. Penjelasan file yang paling penting
+Ada beberapa file yang perlu benar-benar kamu pahami karena akan sering kita gunakan.
+A. Folder api
+Folder ini menjadi penghubung antara React dan Laravel.
+
+axios.js
+
+File untuk membuat konfigurasi Axios agar kita tidak perlu menuliskan alamat backend berulang kali.
+
+Contohnya:
+// Membuat instance Axios dengan konfigurasi khusus project
+const api = axios.create({
+    baseURL: import.meta.env.VITE_API_BASE_URL,
+});
+
+
+Dengan begitu, ketika memanggil:
+api.get("/destinations");
+
+
+Axios akan menggunakan alamat backend yang sudah ditentukan di .env.
+
+destinationApi.js
+
+Berisi fungsi request khusus destinasi, seperti:
+- getDestinations() untuk mengambil data.
+- createDestination() untuk menambahkan data.
+- updateDestination() untuk memperbarui data.
+- deleteDestination() untuk menghapus data.
+Prinsip yang sama diterapkan pada API lainnya.
+B. Folder components
+Folder ini berisi bagian-bagian tampilan yang dapat digunakan kembali.
+
+Misalnya:
+- Button.jsx: tombol dengan desain yang konsisten.
+- AdminSidebar.jsx: navigasi samping admin.
+- DestinationTable.jsx: tabel destinasi.
+- DestinationFormModal.jsx: form tambah dan edit destinasi.
+Perlu diingat, component tidak harus selalu memiliki fungsi API sendiri. Biasanya component menerima data dan fungsi dari halaman yang menggunakannya melalui props.
+C. Folder pages
+Folder ini berisi halaman utuh yang akan ditampilkan kepada pengguna.
+
+Contohnya, AdminDestinations.jsx bertanggung jawab untuk:
+1. Mengambil data dari destinationApi.js.
+2. Menyimpan data menggunakan useState.
+3. Menangani tambah, edit, dan hapus.
+4. Mengirim data ke component seperti DestinationTable.jsx.
+5. Mengatur kapan modal ditampilkan.
+Jadi, halaman merupakan tempat beberapa component digabungkan menjadi satu tampilan yang utuh.
+D. Folder layouts
+Layout adalah kerangka tampilan yang digunakan oleh beberapa halaman.
+
+Contohnya:
+- AdminLayout.jsx menyediakan Sidebar dan Header untuk halaman admin.
+- PublicLayout.jsx menyediakan Navbar dan Footer untuk website pengguna.
+Dengan begitu, kita tidak perlu menuliskan Navbar atau Sidebar berulang kali di setiap halaman.
+E. Folder routes
+Folder ini mengatur halaman mana yang bisa dibuka berdasarkan alamat URL dan kondisi autentikasi.
+- AppRoutes.jsx: mendaftarkan alamat halaman.
+- ProtectedRoute.jsx: memastikan pengguna sudah memiliki akses sebelum masuk ke halaman tertentu.
+- PublicRoute.jsx: mengatur akses halaman yang ditujukan untuk publik atau pengguna yang belum login.
+F. Folder hooks
+Folder ini digunakan untuk membuat fungsi React yang memiliki logika dan dapat digunakan kembali.
+
+Contohnya useAuth.js dapat digunakan untuk membaca status login, informasi pengguna, atau proses autentikasi.
+
+Sedangkan useDebounce.js berguna untuk menunda pencarian agar tidak terlalu sering melakukan proses ketika pengguna sedang mengetik.
+G. Folder utils
+Berisi fungsi bantuan yang tidak harus berhubungan langsung dengan React.
+
+Contohnya:
+
+formatCurrency.js
+// Mengubah angka menjadi format mata uang Rupiah
+export const formatCurrency = (value) => {
+    return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0,
+    }).format(value);
+};
+
+
+Jika ada harga paket wisata sebesar 1500000, fungsi ini akan mengubahnya menjadi format Rupiah.
+
+
+
+- api untuk komunikasi backend.
+- components untuk bagian tampilan.
+- pages untuk halaman aplikasi.
+- layouts untuk kerangka halaman.
+- routes untuk navigasi dan proteksi.
+- hooks untuk logika React yang digunakan ulang.
+- utils untuk fungsi bantuan.
+- constants untuk konfigurasi tetap.

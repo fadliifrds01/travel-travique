@@ -64,6 +64,7 @@ class AuthController extends Controller
             'password' => ['required', 'string'],
         ]); // Validasi Input Form User
 
+
         if ($validatorLogin->fails()) { // Validasi ketika login gagal
             return response()->json([
                 'success'   => false,

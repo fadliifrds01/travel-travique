@@ -1,0 +1,265 @@
+
+src/
+│
+├── api/
+│   ├── axios.js
+│   ├── adminAuthApi.js
+│   ├── destinationApi.js
+│   ├── tourPackageApi.js
+│   └── reviewApi.js
+│
+├── assets/
+│   ├── images/
+│   └── icons/
+│
+├── components/
+│   ├── common/
+│   │   ├── Button.jsx
+│   │   ├── Input.jsx
+│   │   ├── Modal.jsx
+│   │   ├── Loading.jsx
+│   │   └── EmptyState.jsx
+│   │
+│   └── admin/
+│       ├── AdminSidebar.jsx
+│       ├── AdminHeader.jsx
+│       ├── AdminBreadcrumb.jsx
+│       ├── StatCard.jsx
+│       ├── DataTable.jsx
+│       └── Pagination.jsx
+│
+├── constants/
+│   ├── admin.js
+│   └── routes.js
+│
+├── hooks/
+│   └── (custom hooks jika diperlukan)
+│
+├── layouts/
+│   └── AdminLayout.jsx
+│
+├── pages/
+│   └── admin/
+│       ├── AdminLogin.jsx
+│       ├── AdminDashboard.jsx
+│       │
+│       ├── destinations/
+│       │   ├── DestinationList.jsx
+│       │   ├── DestinationCreate.jsx
+│       │   └── DestinationEdit.jsx
+│       │
+│       ├── tour-packages/
+│       │   ├── TourPackageList.jsx
+│       │   ├── TourPackageCreate.jsx
+│       │   └── TourPackageEdit.jsx
+│       │
+│       └── reviews/
+│           └── ReviewList.jsx
+│
+├── routes/
+│   ├── AppRoutes.jsx
+│   └── ProtectedRoute.jsx
+│
+├── utils/
+│   └── (fungsi bantuan jika diperlukan)
+│
+├── App.jsx
+└── main.jsx
+
+
+
+Urutan Pengerjaan (Hanya admin):
+# **Urutan pengerjaan Admin Travique**
+
+## **Tahap 1 — Persiapan proyek**
+
+Fondasi
+
+**Folder yang dikerjakan:**
+
+- `api/axios.js`
+- `constants/admin.js`
+- `constants/routes.js`
+- `utils/formatters.js`
+- `utils/storageUrl.js`
+
+**Tujuan:**
+
+- Mengatur koneksi React dengan Laravel.
+- Mengatur Bearer Token.
+- Menyiapkan konstanta aplikasi.
+- Menyiapkan fungsi format harga, tanggal, dan URL gambar.
+
+Hasil: Fondasi komunikasi dan konfigurasi aplikasi siap.
+
+## **Tahap 2 — Autentikasi Admin**
+
+**Folder yang dikerjakan:**
+
+- `api/adminAuthApi.js`
+- `routes/ProtectedRoute.jsx`
+- `hooks/` (jika diperlukan untuk autentikasi)
+- `pages/admin/` (halaman login jika belum tersedia)
+
+**Tujuan:**
+
+- Menghubungkan login admin dengan Laravel.
+- Menyimpan token autentikasi.
+- Mengambil profil admin.
+- Memeriksa token dan role admin.
+- Mengimplementasikan logout.
+
+Hasil: Admin dapat login dan halaman admin terlindungi.
+
+## **Tahap 3 — Layout dan navigasi**
+
+**Folder yang dikerjakan:**
+
+- `components/admin/AdminSidebar.jsx`
+- `components/admin/AdminHeader.jsx`
+- `layouts/AdminLayout.jsx`
+- `routes/AppRoutes.jsx`
+- `App.jsx`
+- `assets/`
+
+**Tujuan:**
+
+- Membuat sidebar.
+- Membuat header.
+- Mengatur layout utama.
+- Menghubungkan seluruh halaman dengan React Router.
+
+Hasil: Kerangka Admin Panel sudah bisa digunakan.
+
+## **Tahap 4 — Dashboard Admin**
+
+**Folder yang dikerjakan:**
+
+- `pages/admin/AdminDashboard.jsx`
+- `components/admin/StatCard.jsx`
+
+**Tujuan:**
+
+- Menampilkan ringkasan statistik.
+- Menampilkan total destinasi.
+- Menampilkan total paket wisata.
+- Menampilkan total ulasan.
+
+Hasil: Dashboard dapat menampilkan informasi dari backend.
+
+## **Tahap 5 — Manajemen Destinasi\*\* Folder yang dikerjakan:**
+
+- `api/adminDestinationApi.js`
+- `pages/admin/destinations/DestinationList.jsx`
+- `pages/admin/destinations/DestinationForm.jsx`
+- `components/admin/ConfirmModal.jsx`
+
+**Tujuan:**
+
+- **Menampilkan daftar destinasi.**
+- **Menambahkan destinasi.**
+- **Mengedit destinasi.**
+- **Menghapus destinasi.**
+- **Mengelola gambar destinasi jika didukung backend.**
+
+**Hasil: Fitur CRUD destinasi selesai.**
+
+## **Tahap 6 — Manajemen Paket Wisata**
+
+**Folder yang dikerjakan:**
+
+- `api/adminTourApi.js`
+- `pages/admin/tours/TourList.jsx`
+- `pages/admin/tours/TourForm.jsx`
+
+**Tujuan:**
+
+- **Menampilkan daftar paket wisata.**
+- **Menambahkan paket wisata.**
+- **Mengedit paket wisata.**
+- **Menghapus paket wisata.**
+
+**Hasil: Fitur CRUD paket wisata selesai.**
+
+## **Tahap 7 — Moderasi Ulasan**
+
+**Folder yang dikerjakan:**
+
+- `api/adminReviewApi.js`
+- `pages/admin/reviews/ReviewList.jsx`
+
+**Tujuan:**
+
+- **Menampilkan seluruh ulasan.**
+- **Menambahkan filter ulasan jika diperlukan.**
+- **Menghapus ulasan yang tidak sesuai.**
+
+**Hasil: Admin dapat mengelola ulasan pengguna.**
+
+## **Tahap 8 — Pengujian dan penyempurnaan**
+
+**Bagian yang diperiksa:**
+
+- **Seluruh halaman.**
+- **Seluruh endpoint API.**
+- **Autentikasi dan otorisasi.**
+- **Validasi formulir.**
+- **Loading dan error handling.**
+- **Tampilan responsif.**
+
+**Hasil: Admin Panel siap digunakan.**
+
+## **2. Gambaran urutan pengerjaan**
+
+Supaya lebih mudah, ini alur sederhananya:
+
+1
+
+**Persiapan proyek**
+
+2
+
+**Autentikasi Admin**
+
+3
+
+**Layout dan Navigasi**
+
+4
+
+**Dashboard**
+
+5
+
+**CRUD Destinasi**
+
+6
+
+**CRUD Paket Wisata**
+
+7
+
+**Moderasi Ulasan**
+
+8
+
+**Testing dan Finishing**
+
+## **3. Sebelum mulai coding, ada satu hal yang perlu kita pastikan**
+
+Karena frontend Admin Travique akan berkomunikasi dengan backend Laravel yang sudah kamu buat, kita perlu memastikan struktur API backend-nya terlebih dahulu.
+
+Aku tidak ingin kita membuat kode React berdasarkan asumsi endpoint yang ternyata berbeda dengan Laravel milikmu.
+
+**Jadi, langkah pertama kita adalah memeriksa backend Laravel Travique.**
+
+Aku ingin melihat:
+
+1. `routes/api.php` — untuk mengetahui seluruh endpoint API.
+2. `AuthController` — untuk mengetahui mekanisme login, logout, dan profil admin.
+3. Model atau migration Destinasi, Paket Wisata, dan Review — untuk mengetahui struktur data.
+4. Controller masing-masing fitur — untuk mengetahui operasi yang tersedia.
+
+Setelah itu, kita baru mulai dari `axios.js` dan melanjutkan sesuai urutan di atas.
+
+**Boleh kirimkan isi&#x20;**`routes/api.php`**&#x20;backend Travique terlebih dahulu, bro?** Dari situ kita bisa menyusun frontend yang benar-benar sesuai dengan backend-mu, bukan sekadar kode yang terlihat benar tetapi ternyata tidak cocok saat dihubungkan.
